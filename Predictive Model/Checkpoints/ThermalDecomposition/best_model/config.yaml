@@ -1,0 +1,33 @@
+data:
+  dataset_type: regression
+  num_folds: 10
+  num_workers: 0
+  seed: 42
+  smiles_col: smiles
+  target_col: Td
+  test_data_path: ../DataSets/Property Dataset/ThermalDecomposition/thermal_decomposition_test_fps.csv
+  train_data_path: ../DataSets/Property Dataset/ThermalDecomposition/thermal_decomposition_train_fps.csv
+model:
+  activation: ReLU
+  depth: 3
+  dropout: 0.15
+  features_generator:
+  - rdkit_2d_normalized
+  features_path: null
+  ffn_num_layers: 2
+  hidden_size: 300
+  undirected: false
+prediction:
+  checkpoint_path: checkpoints/fold_0/model.pt
+  output_path: outputs/predictions.csv
+training:
+  batch_size: 50
+  device: cuda
+  epochs: 80
+  final_lr: 1e-5
+  init_lr: 1e-5
+  max_lr: 5e-4
+  metric: rmse
+  output_dir: outputs/ThermalDecomposition
+  save_dir: Checkpoints/ThermalDecomposition
+  warmup_epochs: 5
